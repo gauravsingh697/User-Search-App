@@ -3,115 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Note Card Stack</title>
+
+    <title>User Search App</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="form-container">
+    <div class="main">
 
-        <h2>New Call</h2>
+        <h1>User Search App</h1>
 
-        <form id="noteForm">
+        <p class="subtitle">
+            Find your favorite user
+        </p>
 
-            <label for="image">Image URL (Optional)</label>
-            <input
-                id="image"
-                type="url"
-                placeholder="https://example.com/photo.jpg"
-            >
+        <input
+            class="inp"
+            type="text"
+            placeholder="Search users..."
+        >
 
-            <label for="fullName">Full Name</label>
-            <input
-                id="fullName"
-                type="text"
-                placeholder="Enter full name"
-                required
-            >
-
-            <label for="homeTown">Home Town</label>
-            <input
-                id="homeTown"
-                type="text"
-                placeholder="Enter home town"
-                required
-            >
-
-            <label for="purpose">Purpose</label>
-            <input
-                id="purpose"
-                type="text"
-                placeholder="Enter purpose"
-                required
-            >
-
-            <label>Category</label>
-
-            <div class="categories">
-
-                <label>
-                    <input type="radio" name="category"
-                    value="Emergency" required>
-                    Emergency
-                </label>
-
-                <label>
-                    <input type="radio" name="category"
-                    value="Important">
-                    Important
-                </label>
-
-                <label>
-                    <input type="radio" name="category"
-                    value="Urgent">
-                    Urgent
-                </label>
-
-                <label>
-                    <input type="radio" name="category"
-                    value="No Rush">
-                    No Rush
-                </label>
-
-            </div>
-
-            <button type="submit" class="submit-btn">
-                Create Note
-            </button>
-
-        </form>
-
-        <button class="closeForm">Close</button>
-
-    </div>
-
-
-    <div class="note-container">
-
-        <div class="left-icons">
-
-            <button id="add-note">+</button>
-            <button id="upBtn">↑</button>
-            <button id="downBtn">↓</button>
-
-        </div>
-
-        <div class="stack">
-            <p class="empty-message">
-                Click + to create your first note
-            </p>
-        </div>
-
-        <div class="right-colors">
-
-            <span class="dot black"></span>
-            <span class="dot purple"></span>
-            <span class="dot orange"></span>
-            <span class="dot teal"></span>
-
-        </div>
+        <div class="cards"></div>
 
     </div>
 

@@ -1,308 +1,115 @@
-const addNote = document.querySelector("#add-note");
-const formContainer = document.querySelector(".form-container");
-const closeForm = document.querySelector(".closeForm");
+let users = [
+  {
+    name: "amisha rathore",
+    pic: "https://i.pinimg.com/736x/cd/9b/1c/cd9b1cf5b96e8300751f952488d6c002.jpg",
+    bio: "silent chaos in a loud world 🌑🖤 | not for everyone",
+  },
+  {
+    name: "amita mehta",
+    pic: "https://i.pinimg.com/736x/1f/2f/85/1f2f856bf3a020ed8ee9ecb3306ae074.jpg",
+    bio: "main character energy 🎬 | coffee > everything ☕✨",
+  },
+  {
+    name: "isha oberoi",
+    pic: "https://i.pinimg.com/736x/23/48/7e/23487ef1268cfe017047a0640318c0d0.jpg",
+    bio: "walking through dreams in doc martens 💭🖤 | late night thinker",
+  },
+  {
+    name: "Ojin Oklawa",
+    pic: "https://i.pinimg.com/736x/01/be/94/01be94b0b5bf03a50b5d6c4bfec78063.jpg",
+    bio: "too glam to give a damn 💅 | filter free soul",
+  },
+  {
+    name: "diya bansal",
+    pic: "https://i.pinimg.com/736x/74/b0/67/74b067e6c5ece09d99f68c42c5f6754e.jpg",
+    bio: "a little chaos, a lot of art 🎨✨ | just vibes",
+  },
+  {
+    name: "tanay rawat",
+    pic: "https://i.pinimg.com/736x/9b/78/b9/9b78b95425278ee37e88869b8c5fb2c6.jpg",
+    bio: "don’t text, just vibe 🪩 | soft heart, sharp mind",
+  },
+  {
+    name: "mohit chhabra",
+    pic: "https://i.pinimg.com/736x/22/8b/cf/228bcf5a0800f813cd1744d4ccbf01ea.jpg",
+    bio: "aesthetic overload 📸🕊️ | living in lowercase",
+  },
+];
 
-const form = document.querySelector("#noteForm");
-const stack = document.querySelector(".stack");
+let inp = document.querySelector(".inp");
+let cards = document.querySelector(".cards");
 
-const upBtn = document.querySelector("#upBtn");
-const downBtn = document.querySelector("#downBtn");
+function showUsers(arr) {
 
-const imageInput = document.querySelector("#image");
-const fullNameInput = document.querySelector("#fullName");
-const homeTownInput = document.querySelector("#homeTown");
-const purposeInput = document.querySelector("#purpose");
+  arr.forEach(function (user) {
 
-const defaultImage =
-    "https://placehold.co/100x100?text=User";
+    // Create card
+    let card = document.createElement("div");
+    card.classList.add("card");
 
+    // Create image
+    let img = document.createElement("img");
+    img.src = user.pic;
+    img.classList.add("bg-img");
 
-// GET TASKS
+    // Create blurred layer
+    let blurredLayer = document.createElement("div");
+    blurredLayer.classList.add("blurred-layer");
+    blurredLayer.style.backgroundImage = `url(${user.pic})`;
 
-function getTasks() {
+    // Create content
+    let content = document.createElement("div");
+    content.classList.add("content");
 
-    return JSON.parse(
-        localStorage.getItem("tasks")
-    ) || [];
+    // Create heading
+    let heading = document.createElement("h3");
+    heading.textContent = user.name;
 
-}
+    // Create paragraph
+    let para = document.createElement("p");
+    para.textContent = user.bio;
 
+    // Append elements
+    content.appendChild(heading);
+    content.appendChild(para);
 
-// OPEN FORM
+    card.appendChild(img);
+    card.appendChild(blurredLayer);
+    card.appendChild(content);
 
-addNote.addEventListener("click", function () {
+    cards.appendChild(card);
 
-    formContainer.style.display = "block";
-
-});
-
-
-// CLOSE FORM
-
-closeForm.addEventListener("click", function () {
-
-    formContainer.style.display = "none";
-
-});
-
-
-// SUBMIT FORM
-
-form.addEventListener("submit", function (event) {
-
-    event.preventDefault();
-
-    const imageUrl = imageInput.value.trim();
-
-    const fullName = fullNameInput.value.trim();
-
-    const homeTown = homeTownInput.value.trim();
-
-    const purpose = purposeInput.value.trim();
-
-    const category = form.querySelector(
-        "input[name='category']:checked"
-    );
-
-    if (!fullName || !homeTown || !purpose || !category) {
-
-        alert("Please fill all required fields.");
-
-        return;
-
-    }
-
-
-    const task = {
-
-        imageUrl: imageUrl || defaultImage,
-
-        fullName: fullName,
-
-        homeTown: homeTown,
-
-        purpose: purpose,
-
-        category: category.value
-
-    };
-
-
-    let tasks = getTasks();
-
-    tasks.push(task);
-
-    localStorage.setItem(
-        "tasks",
-        JSON.stringify(tasks)
-    );
-
-
-    form.reset();
-
-    formContainer.style.display = "none";
-
-    showCards();
-
-});
-
-
-// CREATE INFO ROW
-
-function createInfo(label, value) {
-
-    const div = document.createElement("div");
-
-    div.classList.add("info");
-
-    const left = document.createElement("span");
-
-    const right = document.createElement("span");
-
-    left.textContent = label;
-
-    right.textContent = value;
-
-    div.append(left, right);
-
-    return div;
+  });
 
 }
 
+// Show all users initially
+showUsers(users);
 
-// SHOW CARDS
+// Live search
+inp.addEventListener("input", function () {
 
-function showCards() {
+  let newUsers = users.filter(function (user) {
 
-    stack.innerHTML = "";
+    return user.name
+      .toLowerCase()
+      .includes(inp.value.toLowerCase().trim());
 
-    const tasks = getTasks();
+  });
 
+  // Clear old cards
+  cards.innerHTML = "";
 
-    if (tasks.length === 0) {
+  // Check users
+  if (newUsers.length === 0) {
 
-        stack.innerHTML =
-            `<p class="empty-message">
-                Click + to create your first note
-            </p>`;
+    cards.innerHTML =
+      "<h3 class='no-user'>No user found</h3>";
 
-        return;
+  } else {
 
-    }
+    showUsers(newUsers);
 
-
-    tasks.forEach(function (task) {
-
-        const card = document.createElement("div");
-
-        card.classList.add("card");
-
-
-        // IMAGE
-
-        const avatar = document.createElement("img");
-
-        avatar.src = task.imageUrl || defaultImage;
-
-        avatar.classList.add("avatar");
-
-        avatar.onerror = function () {
-
-            avatar.onerror = null;
-
-            avatar.src = defaultImage;
-
-        };
-
-        card.appendChild(avatar);
-
-
-        // NAME
-
-        const name = document.createElement("h2");
-
-        name.textContent = task.fullName;
-
-        card.appendChild(name);
-
-
-        // DETAILS
-
-        card.appendChild(
-            createInfo("Home Town", task.homeTown)
-        );
-
-        card.appendChild(
-            createInfo("Purpose", task.purpose)
-        );
-
-
-        // CATEGORY
-
-        const category = document.createElement("p");
-
-        category.classList.add("category-text");
-
-        category.textContent =
-            task.category || task.selected;
-
-        card.appendChild(category);
-
-
-        // BUTTONS
-
-        const buttons = document.createElement("div");
-
-        buttons.classList.add("buttons");
-
-        const call = document.createElement("button");
-
-        call.classList.add("call");
-
-        call.textContent = "☎ Call";
-
-        const message = document.createElement("button");
-
-        message.classList.add("msg");
-
-        message.textContent = "Message";
-
-        buttons.append(call, message);
-
-        card.appendChild(buttons);
-
-
-        // ADD CARD
-
-        stack.appendChild(card);
-
-    });
-
-    updateStack();
-
-}
-
-
-// UPDATE CARD STACK
-
-function updateStack() {
-
-    const cards = stack.querySelectorAll(".card");
-
-    cards.forEach(function (card, index) {
-
-        if (index < 3) {
-
-            card.style.display = "block";
-
-            card.style.zIndex = 3 - index;
-
-            card.style.transform =
-                `translateY(${index * 12}px) scale(${1 - index * 0.04})`;
-
-            card.style.opacity = 1 - index * 0.15;
-
-        } else {
-
-            card.style.display = "none";
-
-        }
-
-    });
-
-}
-
-
-// UP BUTTON
-
-upBtn.addEventListener("click", function () {
-
-    if (stack.children.length > 0) {
-
-        stack.prepend(stack.lastElementChild);
-
-        updateStack();
-
-    }
+  }
 
 });
-
-
-// DOWN BUTTON
-
-downBtn.addEventListener("click", function () {
-
-    if (stack.children.length > 0) {
-
-        stack.appendChild(stack.firstElementChild);
-
-        updateStack();
-
-    }
-
-});
-
-
-// LOAD SAVED CARDS
-
-showCards();
